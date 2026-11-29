@@ -28,3 +28,26 @@ assert(!html.includes('BRAND_LOGOS') && html.includes('brand-filter-name') && ht
 const pdp = fs.readFileSync(path.join(root, 'carro.html'), 'utf8');
 assert(pdp.includes('Quero negociar agora') && !/Fazer uma proposta|tel:/.test(pdp));
 console.log('Showroom V2: similares por preço sem repetir modelo, rodízio, opcionais padrão, marcas por nome e negociação passed.');
+
+const setup = html.match(/const limites =[^\n]+/)[0] + html.match(/const state =[^\n]+/)[0];
+vm.runInContext(setup + html.slice(html.indexOf('    function matches('), html.indexOf('    function sortList(')), ctx);
+const filtered = () => vm.runInContext('CARROS.filter(matches)', ctx);
+assert.equal(filtered().length, CARROS.length);
+for (const value of [true, false]) {
+  vm.runInContext(`state.blindado='${value}'`, ctx);
+  assert.deepEqual(filtered().map(c => c.id), CARROS.filter(c => c.blindado === value).map(c => c.id));
+  assert.equal(vm.runInContext('matches({...CARROS[0], blindado:null})', ctx), false, 'Unknown armor status must not count as unarmored');
+}
+vm.runInContext("state.blindado='true'; state.rodizio=true; state.marcas.add('BYD')", ctx);
+assert.deepEqual(filtered().map(c => c.id), CARROS.filter(c => c.blindado === true && isentoRodizio(c) && c.marca === 'BYD').map(c => c.id));
+vm.runInContext("state.blindado=''; state.rodizio=false; state.marcas.clear()", ctx);
+assert.equal(filtered().length, CARROS.length);
+assert.equal(vm.runInContext('matches({...CARROS[0], blindado:null})', ctx), true);
+
+const querySetup = html.slice(html.indexOf('    const qs ='), html.indexOf('    // helper contagem'));
+for (const [query, expected] of [['true','true'], ['false','false'], ['',''], ['unknown',''], ['0','']]) {
+  const queryCtx = { CARROS, URLSearchParams, location: { search: '?blindado=' + query } };
+  vm.createContext(queryCtx);
+  assert.equal(vm.runInContext(setup + querySetup + ';state.blindado', queryCtx), expected);
+}
+console.log('Blindagem: true/false exatos, dados ausentes, filtros combinados e parâmetros validados.');
