@@ -7,8 +7,9 @@ const source = fs.readFileSync(path.join(__dirname, '../assets/home.js'), 'utf8'
 const buttonTags = [...html.matchAll(/<button class="hh-tab"[^>]*>/g)].map(m => m[0]);
 const panelTags = [...html.matchAll(/<div class="hh-panel[^>]*>/g)].map(m => m[0]);
 const attr = (tag, key) => tag.match(new RegExp(`${key}="([^"]+)"`))?.[1];
-assert.equal(buttonTags.length, 9);
-assert.equal(panelTags.length, 9);
+assert.equal(buttonTags.length, 8);
+assert.equal(panelTags.length, 8);
+assert.deepEqual(buttonTags.map(tag => attr(tag, 'aria-label')), ['Jeep','CAOA Chery','GWM','GAC','RAM','CAOA Changan','Mitsubishi','Renault']);
 const panels = Object.fromEntries(panelTags.map(tag => [attr(tag, 'id'), { hidden: /\shidden[\s>]/.test(tag) }]));
 assert.deepEqual(Object.keys(panels).filter(id => !panels[id].hidden), ['hh-jeep'], 'Jeep must be visible before JavaScript');
 let focused;
@@ -35,12 +36,12 @@ function key(tab, key, expected) {
   tab.events.keydown({ key, preventDefault() { prevented = true; } });
   assert(prevented); check(expected); assert.equal(focused, expected);
 }
-key(tabs[8], 'ArrowRight', tabs[0]);
-key(tabs[0], 'ArrowLeft', tabs[8]);
-key(tabs[8], 'Home', tabs[0]);
-key(tabs[0], 'End', tabs[8]);
+key(tabs[7], 'ArrowRight', tabs[0]);
+key(tabs[0], 'ArrowLeft', tabs[7]);
+key(tabs[7], 'Home', tabs[0]);
+key(tabs[0], 'End', tabs[7]);
 let prevented = false;
-tabs[8].events.keydown({ key: 'Tab', preventDefault() { prevented = true; } });
+tabs[7].events.keydown({ key: 'Tab', preventDefault() { prevented = true; } });
 assert(!prevented, 'Native Tab navigation must remain available');
-check(tabs[8]);
-console.log('Homologations: Jeep initially open, all nine panels, exclusive selection and keyboard navigation passed.');
+check(tabs[7]);
+console.log('Homologations: Jeep initially open, all eight panels, exclusive selection and keyboard navigation passed.');

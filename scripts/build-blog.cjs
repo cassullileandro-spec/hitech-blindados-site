@@ -45,19 +45,19 @@ function build({preview = false} = {}) {
     return `${marker}
 <!DOCTYPE html><html lang="pt-BR"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escape(title)} — Hi-Tech Blindados</title><meta name="description" content="${escape(description)}">
+<title>${escape(title)} — Hi-Tech Blindagens</title><meta name="description" content="${escape(description)}">
 <meta name="robots" content="${noindex?'noindex, follow':'index, follow, max-image-preview:large'}">
 <script src="assets/theme.js?v=cards-frios-20261111-r10"></script>
 <link rel="canonical" href="${base+file}"><link rel="icon" type="image/webp" href="assets/media/logo-hitech.webp">
-<meta property="og:type" content="${type}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Hi-Tech Blindados">
+<meta property="og:type" content="${type}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Hi-Tech Blindagens">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base+file}"><meta property="og:image" content="${base+image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=showroom-v2-20261117"><link rel="stylesheet" href="assets/institucional.css?v=unidades-20261113"><link rel="stylesheet" href="assets/blog.css?v=artigos-hero-20261115">
+<link rel="stylesheet" href="assets/styles.css?v=home-planilha-20261130"><link rel="stylesheet" href="assets/institucional.css?v=unidades-20261113"><link rel="stylesheet" href="assets/blog.css?v=artigos-hero-20261115">
 ${schema && !preview ? '<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
 </head><body class="inner blog-page" data-page="blog"><a href="#conteudo" class="skip-link">Ir para o conteúdo</a><div id="site-header"></div>
 <main id="conteudo">${content}</main><div id="site-footer"></div>
-<script src="assets/app.js?v=iso14001-20261117"></script><script>renderChrome('blog');</script><script src="assets/blog.js?v=lateral-20261113"></script>
+<script src="assets/app.js?v=home-planilha-20261130"></script><script>renderChrome('blog');</script><script src="assets/blog.js?v=lateral-20261113"></script>
 </body></html>\n`;
   }
   const crumbs = (name, parent) => `<nav class="breadcrumb" aria-label="Você está aqui"><a href="index.html">Início</a><span aria-hidden="true">/</span>${name==='Blog' ? '<span aria-current="page">Insights</span>' : '<a href="blog.html">Insights</a><span aria-hidden="true">/</span>'+(parent?`<a href="${categoryURL(parent)}">${escape(parent.name)}</a><span aria-hidden="true">/</span>`:'')+`<span aria-current="page">${escape(name)}</span>`}</nav>`;
@@ -91,7 +91,7 @@ ${schema && !preview ? '<script type="application/ld+json">'+JSON.stringify(sche
 <div class="wrap article-layout"><aside class="article-index"><nav aria-label="Neste artigo"><h2>Neste artigo</h2><ol>${p.sections.map((s,i)=>`<li><a href="#secao-${i+1}">${escape(s.title)}</a></li>`).join('')}</ol></nav></aside><article class="article-body" aria-label="Texto do artigo"><p class="article-intro">${escape(p.intro)}</p>${p.sections.map((s,i)=>`<section id="secao-${i+1}"><h2>${escape(s.title)}</h2>${s.paragraphs.map(t=>'<p>'+escape(t)+'</p>').join('')}${s.bullets?'<ul>'+s.bullets.map(t=>'<li>'+escape(t)+'</li>').join('')+'</ul>':''}</section>`).join('')}
 <div class="article-next"><h2>Continue com a Hi-Tech.</h2><a class="btn btn-primary" href="${p.cta.href}">${escape(p.cta.label)} <span aria-hidden="true">↗</span></a></div><div class="article-share"><a href="blog.html" class="blog-read">← Voltar ao blog</a><button class="btn" type="button" id="copy-article">Copiar link</button><span id="copy-status" role="status" aria-live="polite"></span></div></article></div>
 ${related.length?'<section class="section blog-related"><div class="wrap"><h2>Continue a leitura.</h2><div class="blog-grid">'+related.map(card).join('')+'</div></div></section>':''}`;
-    pages.set(file,shell(file,p.title,p.description,content,{image:p.image,type:'article',schema:{'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description:p.description,image:base+p.image,datePublished:p.date,author:{'@type':'Organization',name:p.author},publisher:{'@type':'Organization',name:'Hi-Tech Blindados',logo:{'@type':'ImageObject',url:base+'assets/media/logo-hitech.webp'}},mainEntityOfPage:base+file,articleSection:category.name,inLanguage:'pt-BR'}}));
+    pages.set(file,shell(file,p.title,p.description,content,{image:p.image,type:'article',schema:{'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description:p.description,image:base+p.image,datePublished:p.date,author:{'@type':'Organization',name:p.author},publisher:{'@type':'Organization',name:'Hi-Tech Blindagens',logo:{'@type':'ImageObject',url:base+'assets/media/logo-hitech.webp'}},mainEntityOfPage:base+file,articleSection:category.name,inLanguage:'pt-BR'}}));
   }
   const manifest=path.join(root,'content/blog-pages.json');
   if (!preview) {
