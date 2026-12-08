@@ -57,7 +57,7 @@ function build({preview = false} = {}) {
 ${schema && !preview ? '<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
 </head><body class="inner blog-page" data-page="blog"><a href="#conteudo" class="skip-link">Ir para o conteúdo</a><div id="site-header"></div>
 <main id="conteudo">${content}</main><div id="site-footer"></div>
-<script src="assets/app.js?v=home-planilha-20261130"></script><script>renderChrome('blog');</script><script src="assets/blog.js?v=lateral-20261113"></script>
+<script src="assets/app.js?v=v2-faq-20261208"></script><script>renderChrome('blog');</script><script src="assets/blog.js?v=lateral-20261113"></script>
 </body></html>\n`;
   }
   const crumbs = (name, parent) => `<nav class="breadcrumb" aria-label="Você está aqui"><a href="index.html">Início</a><span aria-hidden="true">/</span>${name==='Blog' ? '<span aria-current="page">Insights</span>' : '<a href="blog.html">Insights</a><span aria-hidden="true">/</span>'+(parent?`<a href="${categoryURL(parent)}">${escape(parent.name)}</a><span aria-hidden="true">/</span>`:'')+`<span aria-current="page">${escape(name)}</span>`}</nav>`;
