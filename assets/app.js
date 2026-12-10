@@ -18,7 +18,17 @@ const CONTACT_MESSAGES = {
   documentos: 'Olá! Gostaria da lista de documentos para iniciar a blindagem do meu veículo.',
   duvidas: 'Olá! Gostaria de tirar algumas dúvidas sobre a blindagem do meu veículo.'
 };
-const whatsappLink = subject => 'https://wa.me/5511975548105?text=' + encodeURIComponent(CONTACT_MESSAGES[subject] || 'Olá! Gostaria de falar com a equipe da Hi-Tech.');
+/* Números de WhatsApp (somente dígitos, com DDI).
+   PENDENTE-CONFIRMAR: o comercial é o número que o site já usava; confirmar com o Gabriel antes do lançamento. */
+const WA_COMERCIAL = '5511975548105';
+const WA_ASSISTENCIA = '5511975305417'; // assistência técnica (planilha L71/L77)
+// Assuntos que seguem para a assistência técnica; os demais vão ao comercial.
+const ASSUNTOS_ASSISTENCIA = ['assistencia', 'revisao'];
+const waUrl = (number, message) => 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+const whatsappLink = subject => waUrl(
+  ASSUNTOS_ASSISTENCIA.includes(subject) ? WA_ASSISTENCIA : WA_COMERCIAL,
+  CONTACT_MESSAGES[subject] || 'Olá! Gostaria de falar com a equipe da Hi-Tech.'
+);
 const WA = whatsappLink('estoque');
 function vehicleWhatsAppLink(vehicle) {
   const url = new URL(whatsappLink('estoque'));
@@ -103,7 +113,7 @@ function renderChrome(active) {
     <nav class="nav" aria-label="Navegação principal">
       ${SITE_PAGES.map(([key, href, label]) => `<a href="${href}"${current === key ? ' class="active" aria-current="page"' : ''}>${label}</a>`).join('')}
     </nav>
-    <a href="${whatsappLink('blindagem')}" class="btn btn-quote" data-contact="blindagem"><span>Faça seu orçamento</span></a>
+    <button type="button" class="btn btn-quote" data-open-quote aria-haspopup="dialog"><span>Faça seu orçamento</span></button>
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">${I.menu}</button>
   </div></header>`;
 
@@ -155,7 +165,7 @@ ${isHome ? '' : `      <div class="footer-intro">
     </div>
     <p class="footer-report"><a href="https://www.hitechblindados.com.br/wp-content/uploads/2026/09/315-RelatorioIgualdadeSalarialLote_2026_2_07035338000128.pdf" target="_blank" rel="noopener">Relatório de transparência e igualdade salarial (PDF)</a></p>
   </div></footer>
-  <a href="${whatsappLink(current === 'estoque' ? 'estoque' : CONTACT_MESSAGES[active] ? active : 'blindagem')}" class="wa-float" aria-label="Falar com a Hi-Tech pelo WhatsApp"><span class="wa-label" aria-hidden="true">Fale conosco</span><span class="wa-mark" aria-hidden="true">${I.wa}</span><svg class="wa-armor" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="wa-shield" d="M32 5 55 14v17c0 14-13 23-23 28C22 54 9 45 9 31V14Z" pathLength="100"/><g class="wa-impact"><path d="m1 9 12 12m-3-7 3 7-7-3M13 21l6-2m-6 2 1 6m-1-6 5 4"/></g><g class="wa-impact wa-impact-two"><path d="m63 15-12 9m6-7-6 7 7-2M51 24l-6-2m6 2-1 6m1-6-5 4"/></g><g class="wa-impact wa-impact-three"><path d="m1 44 12-8m-7 1 7-1-3 6M13 36l6 2m-6-2 1-6m-1 6 5-4"/></g><path class="wa-cracks" d="m13 21 7 5-3 6 6 6m28-14-8 5 3 7-6 5m-27-5 8 5 1 6"/></svg></a>
+  <button type="button" class="wa-float" aria-label="Falar com a Hi-Tech pelo WhatsApp" aria-haspopup="dialog" aria-expanded="false" aria-controls="wa-card"><span class="wa-label" aria-hidden="true">Fale conosco</span><span class="wa-mark" aria-hidden="true">${I.wa}</span><svg class="wa-armor" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="wa-shield" d="M32 5 55 14v17c0 14-13 23-23 28C22 54 9 45 9 31V14Z" pathLength="100"/><g class="wa-impact"><path d="m1 9 12 12m-3-7 3 7-7-3M13 21l6-2m-6 2 1 6m-1-6 5 4"/></g><g class="wa-impact wa-impact-two"><path d="m63 15-12 9m6-7-6 7 7-2M51 24l-6-2m6 2-1 6m1-6-5 4"/></g><g class="wa-impact wa-impact-three"><path d="m1 44 12-8m-7 1 7-1-3 6M13 36l6 2m-6-2 1-6m-1 6 5-4"/></g><path class="wa-cracks" d="m13 21 7 5-3 6 6 6m28-14-8 5 3 7-6 5m-27-5 8 5 1 6"/></svg></button>
   <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo escuro"><svg class="theme-brightness" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span></button>`;
 
   document.getElementById('site-header').innerHTML = header;
@@ -188,7 +198,7 @@ ${isHome ? '' : `      <div class="footer-intro">
     ${SITE_PAGES.map(([key, href, label]) => `<a class="mm-link" href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
     <div class="mm-foot">
       <div class="mm-phone">Showroom Hi-Tech · (11) 97554-8105</div>
-      <a href="${whatsappLink('blindagem')}" class="btn btn-quote btn-lg btn-block" data-contact="blindagem"><span>Faça seu orçamento</span></a>
+      <button type="button" class="btn btn-quote btn-lg btn-block" data-open-quote aria-haspopup="dialog"><span>Faça seu orçamento</span></button>
     </div>`;
   document.body.appendChild(menu);
   const tog = document.querySelector('.menu-toggle');
@@ -223,11 +233,177 @@ ${isHome ? '' : `      <div class="footer-intro">
   document.querySelectorAll('a[data-contact]').forEach(link => {
     link.href = whatsappLink(link.dataset.contact);
   });
+  menu.querySelectorAll('[data-open-quote]').forEach(button => button.addEventListener('click', () => setMenu(false)));
+  initContactWidgets(current, active);
 
   const hdr = document.querySelector('.header');
   const onScroll = () => hdr.classList.toggle('solid', window.scrollY > 48);
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   initMotion();
+}
+
+/* ---------- Cartão do WhatsApp (botão flutuante) e formulário de orçamento ---------- */
+
+/* PENDENTE-CAMPOS-GABRIEL: campos provisórios do formulário de orçamento.
+   Para trocar, incluir ou tirar um campo, edite só esta lista: o formulário e a mensagem de WhatsApp
+   são montados a partir dela. `required` marca obrigatório; `type` aceita text, tel, email e textarea. */
+const QUOTE_FIELDS = [
+  { name: 'nome', label: 'Nome', type: 'text', required: true, autocomplete: 'name' },
+  { name: 'whatsapp', label: 'WhatsApp', type: 'tel', required: true, autocomplete: 'tel', placeholder: '(11) 90000-0000', minDigits: 10 },
+  { name: 'email', label: 'E-mail', type: 'email', required: false, autocomplete: 'email' },
+  { name: 'veiculo', label: 'Veículo de interesse', type: 'text', required: true, placeholder: 'Marca, modelo e ano' },
+  { name: 'mensagem', label: 'Mensagem', type: 'textarea', required: false, placeholder: 'Conte o que você precisa.' }
+];
+const QUOTE_INTRO_MESSAGE = 'Olá! Gostaria de um orçamento para blindar meu veículo.';
+
+function buildQuoteMessage(values) {
+  const lines = QUOTE_FIELDS
+    .filter(field => String(values[field.name] || '').trim())
+    .map(field => `${field.label}: ${String(values[field.name]).trim()}`);
+  return [QUOTE_INTRO_MESSAGE, ...lines].join('\n');
+}
+
+// Diálogo acessível: foco preso, Esc fecha, foco volta a quem abriu.
+function createDialog(panel, { onOpen, onClose } = {}) {
+  const layer = document.createElement('div');
+  layer.className = 'hx-layer';
+  layer.hidden = true;
+  layer.innerHTML = '<div class="hx-backdrop" data-close></div>';
+  layer.appendChild(panel);
+  document.body.appendChild(layer);
+  let opener = null;
+  const focusables = () => [...panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])')].filter(el => !el.hidden && el.getClientRects().length);
+  const close = () => {
+    if (layer.hidden) return;
+    layer.classList.remove('is-open');
+    layer.hidden = true;
+    document.body.classList.remove('hx-locked');
+    document.removeEventListener('keydown', onKey, true);
+    if (onClose) onClose();
+    if (opener && opener.isConnected && opener.getClientRects().length) opener.focus({ preventScroll: true });
+    opener = null;
+  };
+  const onKey = event => {
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); return; }
+    if (event.key !== 'Tab') return;
+    const items = focusables();
+    if (!items.length) { event.preventDefault(); return; }
+    const first = items[0], last = items[items.length - 1];
+    if (!panel.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+    else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
+  const open = trigger => {
+    opener = trigger || document.activeElement;
+    layer.hidden = false;
+    document.body.classList.add('hx-locked');
+    document.addEventListener('keydown', onKey, true);
+    if (onOpen) onOpen();
+    requestAnimationFrame(() => {
+      layer.classList.add('is-open');
+      const target = panel.querySelector('[data-autofocus]') || focusables()[0];
+      if (target) target.focus({ preventScroll: true });
+    });
+  };
+  layer.addEventListener('click', event => { if (event.target.closest('[data-close]')) close(); });
+  return { open, close, isOpen: () => !layer.hidden };
+}
+
+function initContactWidgets(current, active) {
+  const escapeHtml = text => String(text).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+  /* Cartão do botão flutuante (planilha L77) */
+  const floatButton = document.querySelector('.wa-float');
+  if (floatButton) {
+    const commercialSubject = current === 'estoque' ? 'estoque' : CONTACT_MESSAGES[active] ? active : 'blindagem';
+    const card = document.createElement('section');
+    card.className = 'wa-card';
+    card.id = 'wa-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.setAttribute('aria-labelledby', 'wa-card-title');
+    card.innerHTML = `
+      <button type="button" class="wa-card-close" data-close aria-label="Fechar">${I.close}</button>
+      <div class="wa-card-head">
+        <img src="assets/media/logo-hitech.webp" alt="Hi-Tech Blindagens" width="96" height="48">
+        <div><h2 class="wa-card-title" id="wa-card-title">Como podemos ajudar?</h2><p>Escolha o atendimento e continue no WhatsApp.</p></div>
+      </div>
+      <a class="wa-option" href="${whatsappLink(commercialSubject)}" target="_blank" rel="noopener" data-autofocus>
+        <span class="wa-option-icon" aria-hidden="true">${I.shieldCheck}</span>
+        <span class="wa-option-copy"><b>Comprar ou blindar</b><small>Atendimento comercial</small></span>
+        <span class="wa-option-go" aria-hidden="true">${I.wa}</span>
+      </a>
+      <a class="wa-option" href="${whatsappLink('assistencia')}" target="_blank" rel="noopener">
+        <span class="wa-option-icon" aria-hidden="true">${I.calendar}</span>
+        <span class="wa-option-copy"><b>Assistência técnica</b><small>Revisão e atendimento do seu blindado</small></span>
+        <span class="wa-option-go" aria-hidden="true">${I.wa}</span>
+      </a>`;
+    const waDialog = createDialog(card, {
+      onOpen: () => floatButton.setAttribute('aria-expanded', 'true'),
+      onClose: () => floatButton.setAttribute('aria-expanded', 'false')
+    });
+    floatButton.addEventListener('click', () => (waDialog.isOpen() ? waDialog.close() : waDialog.open(floatButton)));
+    card.querySelectorAll('.wa-option').forEach(link => link.addEventListener('click', () => setTimeout(waDialog.close, 150)));
+  }
+
+  /* Formulário de orçamento (planilha L78): monta a mensagem de WhatsApp, sem enviar nada sozinho */
+  const triggers = document.querySelectorAll('[data-open-quote]');
+  if (triggers.length) {
+    const panel = document.createElement('section');
+    panel.className = 'quote-dialog';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-labelledby', 'quote-title');
+    const fieldHtml = field => {
+      const id = 'quote-' + field.name;
+      const attrs = `id="${id}" name="${field.name}"${field.required ? ' required' : ''}${field.autocomplete ? ` autocomplete="${field.autocomplete}"` : ''}${field.placeholder ? ` placeholder="${escapeHtml(field.placeholder)}"` : ''}`;
+      const control = field.type === 'textarea' ? `<textarea ${attrs} rows="3"></textarea>` : `<input type="${field.type}" ${attrs}${field.type === 'tel' ? ' inputmode="tel"' : ''}>`;
+      return `<div class="hx-field"><label for="${id}">${escapeHtml(field.label)}${field.required ? '' : ' <span>(opcional)</span>'}</label>${control}</div>`;
+    };
+    panel.innerHTML = `
+      <button type="button" class="wa-card-close" data-close aria-label="Fechar">${I.close}</button>
+      <div class="quote-body">
+      <h2 id="quote-title">Faça seu orçamento</h2>
+      <p class="quote-lead">Conte um pouco sobre o seu projeto. Ao continuar, o WhatsApp abre com a mensagem pronta para você conferir e enviar.</p>
+      <form class="hx-form" novalidate>
+        ${QUOTE_FIELDS.map(fieldHtml).join('')}
+        <p class="hx-privacy">Privacidade: usamos nome, WhatsApp, e-mail e as informações do veículo apenas para responder ao seu pedido de orçamento. Este formulário não envia nada: a mensagem abre no WhatsApp e só segue quando você enviar.</p>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Continuar no WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="hx-status" role="status" aria-live="polite"></p>
+      </form>
+      </div>`;
+    const form = panel.querySelector('form');
+    const status = panel.querySelector('.hx-status');
+    const dialog = createDialog(panel, { onOpen: () => { status.textContent = ''; } });
+    triggers.forEach(button => button.addEventListener('click', () => dialog.open(button)));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      status.textContent = '';
+      let firstInvalid = null;
+      QUOTE_FIELDS.forEach(field => {
+        const input = form.elements[field.name];
+        const value = input.value.trim();
+        let problem = '';
+        if (field.required && !value) problem = `Preencha ${field.label.toLowerCase()}.`;
+        else if (field.minDigits && value && value.replace(/\D/g, '').length < field.minDigits) problem = 'Informe o WhatsApp com DDD.';
+        else if (field.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) problem = 'Confira o e-mail informado.';
+        input.setAttribute('aria-invalid', problem ? 'true' : 'false');
+        const group = input.closest('.hx-field');
+        let note = group.querySelector('.hx-error');
+        if (problem) {
+          if (!note) { note = document.createElement('p'); note.className = 'hx-error'; note.id = input.id + '-error'; group.appendChild(note); }
+          note.textContent = problem;
+          input.setAttribute('aria-describedby', note.id);
+          if (!firstInvalid) firstInvalid = input;
+        } else if (note) { note.remove(); input.removeAttribute('aria-describedby'); }
+      });
+      if (firstInvalid) { firstInvalid.focus(); return; }
+      const values = Object.fromEntries(new FormData(form).entries());
+      const url = waUrl(WA_COMERCIAL, buildQuoteMessage(values));
+      const opened = window.open(url, '_blank', 'noopener');
+      status.innerHTML = `Mensagem pronta. ${opened ? 'O WhatsApp abriu em outra aba.' : 'Se o WhatsApp não abriu,'} <a href="${url}" target="_blank" rel="noopener">toque aqui para abrir</a>.`;
+    });
+  }
 }
 
 /* ---------- Motion: reveal on scroll (com fail-safe) ---------- */
@@ -285,7 +461,7 @@ function carCard(c) {
       <p class="ver">${c.versao}</p>
       <div class="car-specs">
         <span>${I.gauge}${fmtKm(c.km)}</span>
-        <span>${I.gear}${c.cambio || 'Câmbio sob consulta'}</span>
+        <span>${I.calendar}${c.cambio || 'Câmbio sob consulta'}</span>
         <span>${I.fuel}${c.combustivel}</span>
       </div>
       <div class="car-foot">

@@ -790,3 +790,90 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .footer-report { max-width: none; margin-top: 16px; font-size: 13px; line-height: 20px; }
 .footer-report a { color: var(--txt-2); text-decoration: underline; text-underline-offset: 3px; }
 .footer-report a:hover, .footer-report a:focus-visible { color: var(--txt); }
+
+/* v2-pacote-e: cartão do WhatsApp, formulário de orçamento, formulários desenhados (denúncia e currículo) e CTA grande */
+body.hx-locked { overflow: hidden; }
+.hx-layer { position: fixed; inset: 0; z-index: 120; }
+.hx-layer[hidden] { display: none; }
+.hx-backdrop { position: absolute; inset: 0; background: rgba(8,9,11,.46); opacity: 0; transition: opacity .25s var(--ease); }
+.hx-layer.is-open .hx-backdrop { opacity: 1; }
+.wa-float { cursor: pointer; border: 0; padding: 0; font: inherit; }
+.wa-float[aria-expanded="true"] .wa-label { opacity: 0; }
+
+.wa-card, .quote-dialog { position: absolute; color: var(--txt); background: var(--panel-bg); border: var(--panel-border); box-shadow: 0 24px 64px rgba(0,0,0,.32), 0 2px 8px rgba(0,0,0,.12); opacity: 0; transition: opacity .25s var(--ease), transform .3s var(--ease); }
+.hx-layer.is-open .wa-card, .hx-layer.is-open .quote-dialog { opacity: 1; transform: none; }
+:root[data-theme="light"] .hx-backdrop { background: rgba(38,44,50,.28); }
+.wa-card { right: 24px; bottom: 96px; width: min(380px, calc(100vw - 32px)); padding: 24px; border-radius: 28px; transform: translateY(14px) scale(.97); transform-origin: right bottom; }
+.wa-card-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--button-bg); color: var(--txt); cursor: pointer; transition: background .25s; }
+.wa-card-close:hover { background: var(--button-hover); }
+.wa-card-close svg { width: 18px; height: 18px; }
+.wa-card-head { display: flex; align-items: center; gap: 14px; margin: 0 40px 20px 0; }
+.wa-card-head img { width: 72px; height: 36px; flex-shrink: 0; object-fit: contain; }
+:root[data-theme="light"] .wa-card-head img { filter: url(#brand-logo-light); }
+.wa-card-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: var(--title-tracking); }
+.wa-card-head p { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--txt-2); }
+.wa-option { display: flex; align-items: center; gap: 14px; margin-top: 10px; padding: 14px 16px; border-radius: 20px; background: var(--button-bg); border: 1px solid var(--line-3); transition: background .25s, transform .25s var(--ease), border-color .25s; }
+.wa-option:hover { background: var(--button-hover); border-color: var(--edge-hover, var(--line-3)); transform: translateY(-1px); }
+.wa-option-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 16px; background: rgba(62,155,224,.16); color: var(--accent-2); }
+.wa-option-icon svg { width: 22px; height: 22px; }
+.wa-option-copy { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.wa-option-copy b { font-size: 16px; line-height: 24px; font-weight: 600; }
+.wa-option-copy small { font-size: 13px; line-height: 18px; color: var(--txt-2); }
+.wa-option-go { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: #167C48; color: #FFFFFF; }
+.wa-option-go svg { width: 18px; height: 18px; }
+:root[data-theme="light"] .wa-option-icon { background: rgba(23,107,158,.12); }
+
+.quote-dialog { left: 50%; top: 50%; width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; overflow: hidden; padding: 0; border-radius: 28px; transform: translate(-50%, calc(-50% + 14px)) scale(.98); }
+.hx-layer.is-open .quote-dialog { transform: translate(-50%, -50%); }
+.quote-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 32px; }
+.quote-dialog h2 { margin: 0 48px 8px 0; font-size: var(--compact-title-size); line-height: var(--compact-title-leading); font-weight: 500; letter-spacing: var(--title-tracking); }
+.quote-lead { margin: 0 0 20px; font-size: 15px; line-height: 24px; color: var(--txt-2); }
+
+.hx-form { display: grid; gap: 14px; }
+.hx-field { display: grid; gap: 6px; }
+.hx-field > label, .hx-fieldset > legend { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--txt); }
+.hx-field > label span, .hx-fieldset > legend span { font-weight: 400; color: var(--txt-3); }
+.hx-form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--field-border, var(--line-3)); border-radius: 14px; background: var(--surface); color: var(--txt); font: inherit; font-size: 16px; line-height: 24px; }
+.hx-form textarea { min-height: 96px; resize: vertical; }
+.hx-form :is(input, select, textarea)::placeholder { color: var(--txt-3); opacity: 1; }
+.hx-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.hx-form [aria-invalid="true"] { border-color: #C0392B; }
+:root:not([data-theme="light"]) .hx-form [aria-invalid="true"] { border-color: #FF8A7A; }
+.hx-error { margin: 0; font-size: 13px; line-height: 18px; color: #B3261E; }
+:root:not([data-theme="light"]) .hx-error { color: #FF9C8F; }
+.hx-privacy { margin: 4px 0 2px; font-size: 13px; line-height: 20px; color: var(--txt-2); }
+.hx-status { min-height: 20px; margin: 0; font-size: 14px; line-height: 20px; color: var(--txt-2); }
+.hx-status a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.hx-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 10px; }
+.hx-choice { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; line-height: 22px; color: var(--txt); }
+.hx-choice input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--accent); }
+.hx-form input[type="file"] { padding: 10px 14px; min-height: 48px; font-size: 14px; }
+.hx-form :is(input, select, textarea, .btn):disabled, .hx-form fieldset:disabled :is(input, select, textarea) { opacity: .62; cursor: not-allowed; }
+.hx-form .btn:disabled { cursor: not-allowed; opacity: 1; background: var(--button-bg); color: var(--txt-2); border-color: var(--line-3); transform: none; }
+.hx-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hx-soon { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--txt); }
+.hx-panel { margin-top: 48px; padding: clamp(24px, 4vw, 40px); border-radius: 28px; background: var(--panel-bg); border: var(--panel-border); }
+.hx-panel-head { display: grid; gap: 8px; margin-bottom: 24px; max-width: 62ch; }
+.hx-panel-head h3 { margin: 0; font-size: var(--compact-title-size); line-height: var(--compact-title-leading); font-weight: 500; letter-spacing: var(--title-tracking); }
+.hx-panel-head p { margin: 0; font-size: 16px; line-height: 26px; color: var(--txt-2); }
+.hx-panel .hx-form { max-width: 720px; }
+
+.btn-cta-big { min-height: 64px; padding: 0 44px; border-radius: 32px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; box-shadow: 0 10px 28px rgba(23,107,158,.28); }
+.btn-cta-big { background: linear-gradient(135deg, #1B78B2, #145E8C); color: #FFFFFF; }
+.btn-cta-big:hover { background: linear-gradient(135deg, #2186C4, #176B9E); transform: translateY(-2px); box-shadow: 0 14px 34px rgba(23,107,158,.36); }
+.btn-cta-big:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .wa-card { right: 16px; left: 16px; bottom: 92px; width: auto; padding: 20px; border-radius: 24px; }
+  .quote-dialog { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 92dvh; border-radius: 28px 28px 0 0; transform: translateY(24px); }
+  .hx-layer.is-open .quote-dialog { transform: none; }
+  .quote-body { padding: 24px 20px 28px; }
+  .hx-grid-2 { grid-template-columns: 1fr; }
+  .btn-cta-big { width: 100%; padding: 0 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-card, .quote-dialog, .hx-backdrop, .wa-option, .btn-cta-big { transition: none; }
+  .wa-card, .quote-dialog { transform: none; }
+  .quote-dialog { transform: translate(-50%, -50%); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) { .quote-dialog { transform: none; } }

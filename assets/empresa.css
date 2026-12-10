@@ -75,3 +75,7 @@
 .company-compliance-policy { justify-content: space-between; }
 .company-compliance-policy .btn { align-self: start; margin: 0; border: 0; }
 .company-compliance-policy .btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* v2-pacote-e: o painel do canal de denúncia vive na seção escura "Compromissos" nos dois temas */
+#compromissos .hx-panel { --txt: #F3F5F7; --txt-2: #BFC8D1; --txt-3: #A6B3BF; --surface: #10171E; --field-border: rgba(255,255,255,.3); --button-bg: #202B36; --line-3: rgba(255,255,255,.2); --accent: #6FBAF0; --accent-2: #6FBAF0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); color: var(--txt); }
+#compromissos .hx-error { color: #FF9C8F; }

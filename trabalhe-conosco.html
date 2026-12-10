@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/styles.css?v=pacote-a-20261210">
+  <link rel="stylesheet" href="assets/styles.css?v=pacote-e-20261210">
   <link rel="stylesheet" href="assets/institucional.css?v=carrosseis-20261111">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Trabalhe conosco","url":"https://cassullileandro-spec.github.io/hitech-blindados-site/trabalhe-conosco.html","inLanguage":"pt-BR"}</script>
 </head>
@@ -37,22 +37,37 @@
       </div>
     </header>
     <section class="section" aria-labelledby="careers-title">
-      <div class="wrap contact-layout">
+      <div class="wrap">
+        <div class="contact-layout">
         <div class="prose">
           <h2 id="careers-title">Vamos conhecer <span class="light">seu perfil.</span></h2>
-          <p>Envie seu nome, telefone, cidade, área de interesse e currículo em PDF para Clayton, da equipe de RH.</p>
-          <a href="mailto:clayton@hitechblindados.com.br?subject=Candidatura%20Hi-Tech" class="btn btn-primary">Enviar currículo por e-mail <span aria-hidden="true">↗</span></a>
+          <p>Preencha seus dados e anexe o seu currículo em PDF. A equipe de RH da Hi-Tech conhece o seu perfil.</p>
+          <p class="fine-print">Enquanto o formulário não está no ar, o currículo pode ser enviado por e-mail para <a href="mailto:clayton@hitechblindados.com.br?subject=Candidatura%20Hi-Tech">clayton@hitechblindados.com.br</a>.</p>
         </div>
         <ol class="editorial-steps">
           <li><h3>Apresente seu interesse.</h3><p>Informe em qual área gostaria de trabalhar e compartilhe um resumo da sua trajetória.</p></li>
-          <li><h3>Anexe seu currículo.</h3><p>Prepare o arquivo em PDF e anexe-o à sua mensagem de e-mail.</p></li>
-          <li><h3>Envie para o RH.</h3><p><a href="mailto:clayton@hitechblindados.com.br">clayton@hitechblindados.com.br</a></p></li>
+          <li><h3>Anexe seu currículo.</h3><p>Prepare o arquivo em PDF para anexar ao formulário.</p></li>
+          <li><h3>Envie para o RH.</h3><p>Seu perfil chega à equipe de RH da Hi-Tech.</p></li>
         </ol>
+        </div>
+        <!-- PACOTE E: formulário de currículo desenhado, envio DESLIGADO (sem servidor no protótipo).
+             PENDENTE-ENVIO-WORDPRESS: o envio e o e-mail de destino entram só no WordPress, nunca neste HTML.
+             Os campos ficam desativados para ninguém enviar dado pessoal de verdade. -->
+        <div class="hx-panel" id="enviar-curriculo"><div class="hx-panel-head"><h3>Envie seu currículo</h3><p>Conte quem você é e em qual área quer atuar.</p></div>
+        <form class="hx-form" novalidate aria-describedby="curriculo-aviso"><fieldset class="hx-fieldset" disabled>
+          <div class="hx-grid-2"><div class="hx-field"><label for="cv-nome">Nome</label><input id="cv-nome" name="nome" type="text" autocomplete="off"></div><div class="hx-field"><label for="cv-telefone">Telefone ou WhatsApp</label><input id="cv-telefone" name="telefone" type="tel" autocomplete="off"></div></div>
+          <div class="hx-grid-2"><div class="hx-field"><label for="cv-email">E-mail</label><input id="cv-email" name="email" type="email" autocomplete="off"></div><div class="hx-field"><label for="cv-cidade">Cidade</label><input id="cv-cidade" name="cidade" type="text" autocomplete="off"></div></div>
+          <div class="hx-field"><label for="cv-area">Área de interesse</label><input id="cv-area" name="area" type="text" autocomplete="off"></div>
+          <div class="hx-field"><label for="cv-arquivo">Currículo em PDF</label><input id="cv-arquivo" name="curriculo" type="file" accept="application/pdf"></div>
+          <div class="hx-field"><label for="cv-mensagem">Apresentação <span>(opcional)</span></label><textarea id="cv-mensagem" name="mensagem" rows="4"></textarea></div>
+        </fieldset>
+        <p class="hx-privacy" id="curriculo-aviso">Privacidade: usaremos seus dados e o seu currículo apenas para avaliar a sua candidatura. Envie somente o que for necessário e em PDF.</p>
+        <div><button type="submit" class="btn btn-primary" disabled>Enviar currículo</button><span class="hx-soon">Disponível no lançamento do site</span></div></form></div>
       </div>
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="assets/app.js?v=pacote-a-20261210"></script>
+  <script src="assets/app.js?v=pacote-e-20261210"></script>
   <script src="assets/institucional.js"></script>
 </body>
 </html>
