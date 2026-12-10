@@ -1,0 +1,7 @@
+/* Pacote A (planilha 4, 10/12/2026): conteúdo aberto em texto corrido, sem "+" e "−". */
+.editorial-answers .answer { border-top: 1px solid var(--line-3); padding: 24px 0 0; scroll-margin-top: 112px; }
+.editorial-answers .answer:last-child { border-bottom: 1px solid var(--line-3); }
+.editorial-answers .answer h3 { margin: 0 0 12px; font-size: var(--small-title-size); line-height: var(--small-title-leading); font-weight: var(--small-title-weight); letter-spacing: var(--title-tracking); }
+.editorial-step { padding: 0; }
+.editorial-step h3 { font-size: var(--compact-title-size); line-height: var(--compact-title-leading); font-weight: var(--title-weight); letter-spacing: var(--title-tracking); }
+.editorial-step p { margin-top: var(--text-space); color: var(--txt-2); font-size: var(--body-size); line-height: var(--body-leading); }

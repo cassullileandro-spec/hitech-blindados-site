@@ -22,3 +22,11 @@
 .armor-spec dd b { font-size: var(--body-size); line-height: var(--body-leading); font-weight: 500; color: var(--txt); }
 .armor-spec dd p { font-size: var(--aux-size); line-height: var(--body-leading); color: var(--txt-2); }
 @media (max-width: 860px) { .armor-spec, .armor-spec dd { grid-template-columns: 1fr; gap: 12px; } .armor-spec { padding: 24px 0; } }
+
+/* "A proteção em detalhes": texto corrido, um H3 por ponto (visível desde o carregamento; mesma grade das especificações) */
+.armor-details { border-top: 1px solid var(--line); }
+.armor-detail { display: grid; grid-template-columns: 4fr 8fr; gap: var(--grid-gap); padding: 32px 0; border-bottom: 1px solid var(--line); }
+.armor-detail h3 { display: flex; gap: 16px; align-items: baseline; margin: 0; font-size: var(--compact-title-size); line-height: 28px; font-weight: 600; }
+.armor-detail h3 span { font-family: var(--mono); font-size: 12px; line-height: 16px; font-weight: 400; color: var(--accent); }
+.armor-detail p { margin: 0; max-width: 72ch; font-size: var(--body-size); line-height: var(--body-leading); color: var(--txt-2); }
+@media (max-width: 860px) { .armor-detail { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; } }

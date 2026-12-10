@@ -27,7 +27,8 @@ for (const b of data.brands) {
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema['@type'], 'FAQPage');
   assert.equal(schema.mainEntity.length, b.faqs.length);
-  assert.equal((html.match(/<details open>/g) || []).length, b.faqs.length);
+  assert.equal((html.match(/<div class="answer"><h3>/g) || []).length, b.faqs.length);
+  assert(!html.includes('<details'), 'Perguntas ficam abertas, sem +/−');
   assert(home.includes(`href="certificacoes/${b.slug}/"`));
   assert(html.includes(`href="certificacoes/${b.slug}/#conteudo"`), 'Skip link must stay on its nested page');
   if (b.certificate_text) assert(html.includes(b.certificate_text));

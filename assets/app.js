@@ -13,6 +13,7 @@ const CONTACT_MESSAGES = {
   gwm: 'Olá! Gostaria de conhecer os modelos e as condições da blindagem certificada GWM.',
   ram: 'Olá! Gostaria de conhecer os modelos e as condições da blindagem homologada RAM.',
   empresa: 'Olá! Gostaria de conhecer melhor a Hi-Tech e seus serviços.',
+  visita: 'Olá! Quero agendar uma visita à estrutura da Hi-Tech.',
   carreiras: 'Olá! Gostaria de informações sobre oportunidades na Hi-Tech e orientação para envio de currículo.',
   documentos: 'Olá! Gostaria da lista de documentos para iniciar a blindagem do meu veículo.',
   duvidas: 'Olá! Gostaria de tirar algumas dúvidas sobre a blindagem do meu veículo.'
@@ -27,7 +28,7 @@ function vehicleWhatsAppLink(vehicle) {
 const SITE_PAGES = [
   ['blindagem', 'blindagem.html', 'Processo de blindagem'],
   ['estoque', 'showroom.html', 'Showroom'],
-  ['empresa', 'empresa.html', 'A Hi-Tech'],
+  ['empresa', 'empresa.html', 'Estrutura'],
   ['homologacoes', 'homologacoes.html', 'Certificações'],
   ['assistencia', 'assistencia.html', 'Assistência'],
   ['blog', 'blog.html', 'Insights'], // nome provisório (call 17/11); a URL muda junto quando o nome for definido
@@ -152,6 +153,7 @@ ${isHome ? '' : `      <div class="footer-intro">
       <span>© ${new Date().getFullYear()} Hi-Tech Blindagens</span>
       <a href="mailto:hitech@hitechblindados.com.br">hitech@hitechblindados.com.br</a><span>Design & desenvolvimento — RNW</span>
     </div>
+    <p class="footer-report"><a href="https://www.hitechblindados.com.br/wp-content/uploads/2026/09/315-RelatorioIgualdadeSalarialLote_2026_2_07035338000128.pdf" target="_blank" rel="noopener">Relatório de transparência e igualdade salarial (PDF)</a></p>
   </div></footer>
   <a href="${whatsappLink(current === 'estoque' ? 'estoque' : CONTACT_MESSAGES[active] ? active : 'blindagem')}" class="wa-float" aria-label="Falar com a Hi-Tech pelo WhatsApp"><span class="wa-label" aria-hidden="true">Fale conosco</span><span class="wa-mark" aria-hidden="true">${I.wa}</span><svg class="wa-armor" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="wa-shield" d="M32 5 55 14v17c0 14-13 23-23 28C22 54 9 45 9 31V14Z" pathLength="100"/><g class="wa-impact"><path d="m1 9 12 12m-3-7 3 7-7-3M13 21l6-2m-6 2 1 6m-1-6 5 4"/></g><g class="wa-impact wa-impact-two"><path d="m63 15-12 9m6-7-6 7 7-2M51 24l-6-2m6 2-1 6m1-6-5 4"/></g><g class="wa-impact wa-impact-three"><path d="m1 44 12-8m-7 1 7-1-3 6M13 36l6 2m-6-2 1-6m-1 6 5-4"/></g><path class="wa-cracks" d="m13 21 7 5-3 6 6 6m28-14-8 5 3 7-6 5m-27-5 8 5 1 6"/></svg></a>
   <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo escuro"><svg class="theme-brightness" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span></button>`;

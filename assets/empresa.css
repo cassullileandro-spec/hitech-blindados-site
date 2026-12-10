@@ -25,7 +25,7 @@
 .company-quality-policy { grid-column: 2; grid-row: 1 / 3; position: relative; isolation: isolate; overflow: hidden; padding: 32px 32px 200px; background: linear-gradient(145deg,#101820,#080B0F); --txt: #F3F5F7; --txt-2: #BFC8D1; --accent: #6FBAF0; }
 .company-quality-policy .text-list li { font-size: 16px; line-height: 24px; }
 .company-environment-policy { grid-column: 3; grid-row: 2; }
-.company-transparency-card { grid-column: 1; grid-row: 2; gap: 16px; }
+.company-transparency-card, .company-compliance-policy { grid-column: 1; grid-row: 2; gap: 16px; }
 .company-transparency-card p { margin-top: 16px; }
 .company-report-year { font-size: 64px; line-height: 64px; font-weight: 300; letter-spacing: -.06em; color: #B4C4D1; margin-block: auto; }
 .company-transparency-card .btn { align-self: start; margin: 0; border: 0; }
@@ -35,7 +35,7 @@
   .commitments-bento > .photo-card:nth-child(2) { grid-column: 1; grid-row: 2; min-height: 336px; }
   .company-quality-policy { grid-column: 2; grid-row: 1 / 3; }
   .company-environment-policy { grid-column: 2; grid-row: 3; }
-  .company-transparency-card { grid-column: 1; grid-row: 3; }
+  .company-transparency-card, .company-compliance-policy { grid-column: 1; grid-row: 3; }
 }
 @media (max-width:860px) {
   .commitments-bento { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; gap: 16px; }
@@ -70,3 +70,8 @@
 :root[data-theme="light"] .company-structure { --txt: #414141; --txt-2: #626262; --txt-3: #707070; --button-bg: #EEF1F4; --button-hover: #E4E9EE; --primary-bg: #555555; --primary-ink: #F9F9F9; --primary-hover: #484848; --line-2: rgba(65,65,65,.12); --line-3: rgba(65,65,65,.18); --accent: #176B9E; --edge-hover: #A8A8A8; background: #F9F9F9; }
 #compromissos { --txt: #F3F5F7; --txt-2: #BFC8D1; background: linear-gradient(135deg,#141D26,#0B1016); color: var(--txt); }
 .company-environment-policy .tlink { align-self: start; margin-top: 16px; }
+
+/* v2-pacote-a: 3ª política (anticorrupção e compliance) no lugar do bloco de transparência; link pequeno do relatório no fim da página */
+.company-compliance-policy { justify-content: space-between; }
+.company-compliance-policy .btn { align-self: start; margin: 0; border: 0; }
+.company-compliance-policy .btn[disabled] { opacity: .55; cursor: not-allowed; }
