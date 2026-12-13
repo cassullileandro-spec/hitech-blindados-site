@@ -13,7 +13,7 @@ function element(dataset = {}) {
     fire(k,props={}){return this.events[k]({preventDefault(){}, ...props});} };
 }
 function setup() {
-  const parts=keys.map(part=>element({part})), articles=keys.map(detail=>Object.assign(element({detail}),{querySelector:()=>({textContent:detail})}));
+  const parts=keys.map(part=>element({part})), articles=keys.map(detail=>Object.assign(element({detail, cut:keys.indexOf(detail)>2 ? 'pending' : undefined}),{querySelector:()=>({textContent:detail})}));
   const actions=Object.fromEntries(['previous','play','next','home','retry','close','previous-detail','next-detail'].map(action=>[action,element({action})]));
   const modes=[];
   const stage=element(), image=element(), slider=element(), pins=element(), panel=element(), content=element(), status=element(), hint=element(), counter=element();
@@ -51,7 +51,11 @@ const finish=s=>s.loads.forEach(i=>{if(!i.done){i.done=true;i.onload();}});
   assert.ok(html.includes('assets/blindagem-v3.js'), 'Main Blindagem page uses V3');
   assert.match(html, /class="tour-camera">\s*<img class="tour-frame"[^>]*>\s*<img class="tour-cut"[^>]*>\s*<\/div>/, 'Base and cut must share the same camera');
   for(const key of keys) {
-    assert.ok(html.includes(`src="assets/media/suv-generico/detalhes/${key}.webp?v=suv4"`));
+    if (keys.indexOf(key)<3) assert.ok(html.includes(`src="assets/media/suv-generico/detalhes/${key}.webp?v=suv4"`));
+    else {
+      assert.match(html,new RegExp(`data-detail="${key}" data-cut="pending"`));
+      assert.ok(!html.includes(`src="assets/media/suv-generico/detalhes/${key}.webp`),'Do not show a mismatched illustration');
+    }
     assert.ok(!html.includes('Compass'),'No brand on the page');
     assert.ok(fs.statSync(path.join(base,`assets/media/suv-generico/detalhes/${key}.webp`)).size>10000);
   }
@@ -66,9 +70,12 @@ const finish=s=>s.loads.forEach(i=>{if(!i.done){i.done=true;i.onload();}});
   s.slider.fire('pointercancel');s.slider.fire('pointerdown',{isPrimary:true,button:0,clientX:100,clientY:100,pointerId:2});
   s.slider.fire('pointermove',{clientX:102,clientY:140,pointerId:2});s.slider.fire('pointermove',{clientX:30,clientY:140,pointerId:2});
   assert.equal(s.slider.attrs['aria-valuenow'],'25','Vertical scroll must not rotate');
-  for(let i=0;i<keys.length;i++) {s.parts[i].fire('click');finish(s);await flush();assert.match(s.ghost.src,new RegExp(`suv-generico/cortes/${keys[i]}.webp\\?v=suv4$`));assert.ok(!s.ghost.hidden,'Cut overlay is shown');assert.match(s.image.src,/000.webp/,'Whole car stays under the cut');assert.equal(s.articles.filter(a=>!a.hidden).length,1);assert.ok(!s.articles[i].hidden);
+  for(let i=0;i<keys.length;i++) {s.parts[i].fire('click');finish(s);await flush();
+    if(i<3) {assert.match(s.ghost.src,new RegExp(`suv-generico/cortes/${keys[i]}.webp\\?v=suv4$`));assert.ok(!s.ghost.hidden,'Available cut overlay is shown');}
+    else {s.ghost.animation?.onfinish?.();assert.ok(s.ghost.hidden,'Pending illustration keeps only the original car');assert.ok(!s.loads.some(image=>image.url.includes(`/cortes/${keys[i]}.webp`)),'Pending cut must not be downloaded');}
+    assert.match(s.image.src,/000.webp/,'Whole car stays under the cut');assert.equal(s.articles.filter(a=>!a.hidden).length,1);assert.ok(!s.articles[i].hidden);
     const [tx,ty,zoom]=s.camera.style.transform.match(/-?[\d.]+/g).map(Number);
-    assert.equal(zoom,1.6,'All six cuts retain a modest camera zoom');
+    assert.equal(zoom,1.15,'All six details retain the approved modest camera zoom');
     assert.ok(tx<=0&&ty<=0&&tx>=100*(1-zoom)&&ty>=100*(1-zoom),'Camera stays inside the full image');}
   s.panel.scrollTop=200;s.actions['next-detail'].fire('click');await flush();assert.equal(s.panel.scrollTop,0);assert.ok(!s.articles[0].hidden);
   const desktopTransform=s.camera.style.transform;s.mobile.matches=true;s.window.fire('resize');assert.equal(s.camera.style.transform,desktopTransform);
