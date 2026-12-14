@@ -46,7 +46,7 @@ async function frame(s){const callbacks=[...s.frames.values()];s.frames.clear();
 async function settle(s){for(let i=0;i<4;i++){await flush();await frame(s);if(s.video.seeking)finishSeek(s);}}
 (async()=>{
  const html=fs.readFileSync(path.join(base,'blindagem.html'),'utf8');
- assert.match(html,/<video class="tour-spin"[^>]*data-src-1080="assets\/media\/suv-verde\/giro-1080.mp4"[^>]*data-src-4k="assets\/media\/suv-verde\/giro-4k.mp4"[^>]*preload="none"[^>]*muted loop playsinline[^>]*hidden>/);
+ assert.match(html,/<video class="tour-spin"[^>]*data-src-1080="assets\/media\/suv-verde\/giro-1080.mp4\?v=20261214-r2"[^>]*data-src-4k="assets\/media\/suv-verde\/giro-4k.mp4"[^>]*preload="none"[^>]*muted loop playsinline[^>]*hidden>/);
  assert(!/<video[^>]*\s(?:src=|autoplay|controls)/.test(html));
  assert.equal((html.match(/data-cut-clip=/g)||[]).length,6);
  assert.equal((html.match(/class="tour-pin"/g)||[]).length,6);
@@ -67,6 +67,7 @@ async function settle(s){for(let i=0;i<4;i++){await flush();await frame(s);if(s.
  }
  s.actions.close.fire('click');await flush();assert(s.panel.hidden&&s.cut.hidden&&!s.pins.hidden);assert.equal(s.camera.style.transform,'none');
  s.actions.play.fire('click');await flush();assert.deepEqual(s.requests,['giro-1080.mp4']);assert.equal(s.video.loads,1);assert(!s.pins.hidden,'Points remain usable during initial download');
+ assert.equal(s.video.preload,'auto','Decode the downloaded video after interaction');
  finishVideo(s);await settle(s);assert(!s.video.hidden&&!s.video.paused&&s.pins.hidden);assert.match(s.video.src,/^blob:/);
  s.actions.play.fire('click');assert(s.video.paused);
  s.slider.fire('keydown',{key:'End'});await settle(s);assert.equal(s.video.currentTime,9.98);
