@@ -46,7 +46,7 @@ async function frame(s){const callbacks=[...s.frames.values()];s.frames.clear();
 async function settle(s){for(let i=0;i<4;i++){await flush();await frame(s);if(s.video.seeking)finishSeek(s);}}
 (async()=>{
  const html=fs.readFileSync(path.join(base,'blindagem.html'),'utf8');
- assert.match(html,/<video class="tour-spin"[^>]*data-src="assets\/media\/suv-verde\/giro-genjutsu-1080.mp4\?v=20261214-r1"[^>]*preload="none"[^>]*muted loop playsinline[^>]*hidden>/);
+ assert.match(html,/<video class="tour-spin"[^>]*data-src="assets\/media\/suv-verde\/giro-genjutsu-1080.mp4\?v=20261214-r2"[^>]*preload="none"[^>]*muted loop playsinline[^>]*hidden>/);
  assert(!/<video[^>]*\s(?:src=|autoplay|controls)/.test(html));
  assert.equal((html.match(/data-cut-clip=/g)||[]).length,6);
  assert.equal((html.match(/class="tour-pin"/g)||[]).length,6);
