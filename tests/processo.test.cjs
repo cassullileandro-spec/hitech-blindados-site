@@ -20,6 +20,7 @@ function check(selected) {
   buttons.forEach((b,i) => assert.equal(b.attrs['aria-pressed'], String(i === selected)));
   scenes.forEach((scene,i) => assert.equal('hidden' in scene.attrs, i !== selected));
 }
+for (let i=0;i<4;i++) { assert(html.includes(`id="process-photo-${i}"`)); assert(html.includes(`aria-controls="process-photo-${i}"`)); }
 check(0);
 for (const i of [1,2,3,0]) { buttons[i].events.click(); check(i); }
 assert.doesNotMatch(html, /process-playback|process-play[" ]|Do planejamento à entrega\./);
